@@ -87,15 +87,16 @@ const lastUpdate = '11 dicembre 2026';
                     I dati sono trattati con strumenti elettronici, con misure di sicurezza adeguate, dal Titolare e dal
                     personale dello studio autorizzato e tenuto al segreto professionale. Possono essere trattati, in qualità
                     di Responsabili del trattamento ai sensi dell'art. 28 GDPR, dal fornitore che ospita il sito
-                    (<strong>DigitalOcean, LLC</strong>, Stati Uniti), dal fornitore che gestisce la posta elettronica dello
+                    (<strong>DigitalOcean, LLC</strong>, con server a Francoforte, UE), dal fornitore che gestisce la posta elettronica dello
                     studio e, per i soli dati statistici raccolti con il consenso, da Google Ireland Ltd. I dati non sono
                     diffusi né ceduti a terzi per finalità di marketing.
                 </p>
 
                 <h2>5. Trasferimenti extra UE</h2>
                 <p>
-                    Il sito è ospitato su server di DigitalOcean, LLC e i servizi statistici di Google possono comportare il
-                    trasferimento di dati verso gli Stati Uniti. DigitalOcean, LLC e Google LLC aderiscono all'EU-U.S. Data
+                    Il sito è ospitato su server di DigitalOcean, LLC situati a Francoforte (Germania, Unione europea).
+                    Poiché DigitalOcean, LLC ha sede negli Stati Uniti, e i servizi statistici di Google possono comportare
+                    il trasferimento di dati verso gli Stati Uniti, si precisa che DigitalOcean, LLC e Google LLC aderiscono all'EU-U.S. Data
                     Privacy Framework, oggetto della decisione di adeguatezza della Commissione europea del 10 luglio 2023
                     (art. 45 GDPR); il rapporto con DigitalOcean è inoltre regolato da un accordo sul trattamento dei dati
                     (Data Processing Agreement). Gli altri dati sono trattati all'interno dello Spazio Economico Europeo o
