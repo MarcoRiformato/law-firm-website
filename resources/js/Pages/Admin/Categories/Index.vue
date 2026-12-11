@@ -42,9 +42,8 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-import { EnvelopeIcon, PhoneIcon } from '@heroicons/vue/20/solid'
-
-defineProps({
+import EnvelopeIcon from '@heroicons/vue/20/solid/EnvelopeIcon';
+import PhoneIcon from '@heroicons/vue/20/solid/PhoneIcon';defineProps({
   categories: Object
 })
 

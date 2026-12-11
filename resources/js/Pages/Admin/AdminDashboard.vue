@@ -176,17 +176,12 @@
   import { ref } from 'vue'
   import AppLayout from '@/Layouts/AppLayout.vue';
   import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-  import {
-    BanknotesIcon,
-    BuildingOfficeIcon,
-    CheckCircleIcon,
-    ChevronRightIcon,
-    MagnifyingGlassIcon,
-    ScaleIcon
-  } from '@heroicons/vue/20/solid'
-  
-
-const cards = [
+  import BanknotesIcon from '@heroicons/vue/20/solid/BanknotesIcon';
+import BuildingOfficeIcon from '@heroicons/vue/20/solid/BuildingOfficeIcon';
+import CheckCircleIcon from '@heroicons/vue/20/solid/CheckCircleIcon';
+import ChevronRightIcon from '@heroicons/vue/20/solid/ChevronRightIcon';
+import MagnifyingGlassIcon from '@heroicons/vue/20/solid/MagnifyingGlassIcon';
+import ScaleIcon from '@heroicons/vue/20/solid/ScaleIcon';const cards = [
 { name: 'Account balance', href: '#', icon: ScaleIcon, category: '$30,659.45' },
 ]
 

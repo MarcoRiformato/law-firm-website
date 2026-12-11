@@ -56,7 +56,8 @@
 </template>
   
 <script setup>
-import { BuildingOffice2Icon, EnvelopeIcon, PhoneIcon } from '@heroicons/vue/24/outline'
-import AppLayout from '@/Layouts/AppLayout.vue';
+import BuildingOffice2Icon from '@heroicons/vue/24/outline/BuildingOffice2Icon';
+import EnvelopeIcon from '@heroicons/vue/24/outline/EnvelopeIcon';
+import PhoneIcon from '@heroicons/vue/24/outline/PhoneIcon';import AppLayout from '@/Layouts/AppLayout.vue';
 import ContactForm from '@/Components/ContactForm.vue';
 </script>

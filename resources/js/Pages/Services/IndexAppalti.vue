@@ -34,15 +34,10 @@
     
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
-import {
-  BuildingOffice2Icon,
-  BriefcaseIcon,
-  Cog6ToothIcon,
-  ClipboardDocumentCheckIcon
-
-} from '@heroicons/vue/24/outline'
-
-const navigateToSecondary = () => {
+import BuildingOffice2Icon from '@heroicons/vue/24/outline/BuildingOffice2Icon';
+import BriefcaseIcon from '@heroicons/vue/24/outline/BriefcaseIcon';
+import Cog6ToothIcon from '@heroicons/vue/24/outline/Cog6ToothIcon';
+import ClipboardDocumentCheckIcon from '@heroicons/vue/24/outline/ClipboardDocumentCheckIcon';const navigateToSecondary = () => {
   window.location.href = 'services/secondaryIndex';
 };
 

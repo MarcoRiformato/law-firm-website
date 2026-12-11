@@ -92,25 +92,22 @@ import {
     TransitionChild,
     TransitionRoot,
   } from '@headlessui/vue'
-  import {
-    Bars3CenterLeftIcon,
-    BellIcon,
-    ClockIcon,
-    CogIcon,
-    CreditCardIcon,
-    DocumentChartBarIcon,
-    HomeIcon,
-    QuestionMarkCircleIcon,
-    ScaleIcon,
-    ShieldCheckIcon,
-    UserGroupIcon,
-    XMarkIcon,
-  } from '@heroicons/vue/24/outline'
-  import {
-    NewspaperIcon, TagIcon, BriefcaseIcon, UsersIcon, RectangleGroupIcon
-  } from '@heroicons/vue/20/solid'
-
-  const navigation = [
+  import Bars3CenterLeftIcon from '@heroicons/vue/24/outline/Bars3CenterLeftIcon';
+import BellIcon from '@heroicons/vue/24/outline/BellIcon';
+import ClockIcon from '@heroicons/vue/24/outline/ClockIcon';
+import CogIcon from '@heroicons/vue/24/outline/CogIcon';
+import CreditCardIcon from '@heroicons/vue/24/outline/CreditCardIcon';
+import DocumentChartBarIcon from '@heroicons/vue/24/outline/DocumentChartBarIcon';
+import HomeIcon from '@heroicons/vue/24/outline/HomeIcon';
+import QuestionMarkCircleIcon from '@heroicons/vue/24/outline/QuestionMarkCircleIcon';
+import ScaleIcon from '@heroicons/vue/24/outline/ScaleIcon';
+import ShieldCheckIcon from '@heroicons/vue/24/outline/ShieldCheckIcon';
+import UserGroupIcon from '@heroicons/vue/24/outline/UserGroupIcon';
+import XMarkIcon from '@heroicons/vue/24/outline/XMarkIcon';import NewspaperIcon from '@heroicons/vue/20/solid/NewspaperIcon';
+import TagIcon from '@heroicons/vue/20/solid/TagIcon';
+import BriefcaseIcon from '@heroicons/vue/20/solid/BriefcaseIcon';
+import UsersIcon from '@heroicons/vue/20/solid/UsersIcon';
+import RectangleGroupIcon from '@heroicons/vue/20/solid/RectangleGroupIcon';const navigation = [
     { name: 'Home', href: 'admindashboard', icon: HomeIcon, current: false },
     { name: 'Articoli', href: route('admin.articles.index'), icon: NewspaperIcon, current: false },
     { name: 'Categorie', href: route('admin.categories.index'), icon: TagIcon, current: false },

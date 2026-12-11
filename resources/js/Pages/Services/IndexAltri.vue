@@ -36,13 +36,9 @@
   
   <script setup>
   import AppLayout from '@/Layouts/AppLayout.vue';
-  import {
-    ScaleIcon,
-    DocumentTextIcon,
-    HomeIcon
-  } from '@heroicons/vue/24/outline'
-  
-  const navigateToSecondary = () => {
+  import ScaleIcon from '@heroicons/vue/24/outline/ScaleIcon';
+import DocumentTextIcon from '@heroicons/vue/24/outline/DocumentTextIcon';
+import HomeIcon from '@heroicons/vue/24/outline/HomeIcon';const navigateToSecondary = () => {
     window.location.href = 'services/secondaryIndex';
   };
   

@@ -34,12 +34,8 @@
       
   <script setup>
   import AppLayout from '@/Layouts/AppLayout.vue';
-  import {
-    PuzzlePieceIcon,
-    Cog6ToothIcon
-  } from '@heroicons/vue/24/outline'
-  
-  const navigateToSecondary = () => {
+  import PuzzlePieceIcon from '@heroicons/vue/24/outline/PuzzlePieceIcon';
+import Cog6ToothIcon from '@heroicons/vue/24/outline/Cog6ToothIcon';const navigateToSecondary = () => {
     window.location.href = 'services/secondaryIndex';
   };
   

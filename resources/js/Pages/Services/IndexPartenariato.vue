@@ -34,14 +34,10 @@
       
   <script setup>
   import AppLayout from '@/Layouts/AppLayout.vue';
-  import {
-    BuildingLibraryIcon,
-    ChatBubbleLeftRightIcon,
-    HandThumbUpIcon,
-    MagnifyingGlassIcon
-  } from '@heroicons/vue/24/outline'
-  
-  const navigateToSecondary = () => {
+  import BuildingLibraryIcon from '@heroicons/vue/24/outline/BuildingLibraryIcon';
+import ChatBubbleLeftRightIcon from '@heroicons/vue/24/outline/ChatBubbleLeftRightIcon';
+import HandThumbUpIcon from '@heroicons/vue/24/outline/HandThumbUpIcon';
+import MagnifyingGlassIcon from '@heroicons/vue/24/outline/MagnifyingGlassIcon';const navigateToSecondary = () => {
     window.location.href = 'services/secondaryIndex';
   };
   

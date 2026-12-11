@@ -124,8 +124,8 @@
 </AppLayout>
 </template>
 <script setup>
-import { CheckCircleIcon, InformationCircleIcon } from '@heroicons/vue/20/solid'
-import AppLayout from '@/Layouts/AppLayout.vue';
+import CheckCircleIcon from '@heroicons/vue/20/solid/CheckCircleIcon';
+import InformationCircleIcon from '@heroicons/vue/20/solid/InformationCircleIcon';import AppLayout from '@/Layouts/AppLayout.vue';
 import ContactForm from '@/Components/ContactForm.vue';
 import { ref } from 'vue';
 
