@@ -31,4 +31,13 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Statistics tools, loaded only after cookie consent. Leave the env value empty to disable one.
+    'google_analytics' => [
+        'id' => env('GOOGLE_ANALYTICS_ID', 'G-ZW8M6965HR'),
+    ],
+
+    'hotjar' => [
+        'id' => env('HOTJAR_ID', '4972095'),
+    ],
+
 ];

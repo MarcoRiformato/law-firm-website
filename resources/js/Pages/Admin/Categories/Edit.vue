@@ -79,7 +79,7 @@
       <div class="mt-6 flex items-center justify-between gap-x-6">
         <button @click="destroy" type="button" class="btn btn-error">Cancella</button>
         <button @click="$inertia.visit(route('admin.categories.index'))" type="button" class="btn btn-secondary">Annulla</button>
-        <button @click="submit" type="submit" :disabled="form.processing" class="btn btn-primary">Salva</button>
+        <button @click="submit" type="button" :disabled="form.processing" class="btn btn-primary">Salva</button>
       </div>
     </form>
   </div>
@@ -91,7 +91,7 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 const props = defineProps({
@@ -120,7 +120,7 @@ const deleteImage = () => {
     console.log(categoryId);
 
     try {
-        Inertia.delete(route('admin.categories.destroy.image', { category: categoryId }));
+        router.delete(route('admin.categories.destroy.image', { category: categoryId }));
     } catch (error) {
         console.error("Error deleting image:", error);
     }
@@ -150,12 +150,12 @@ const submit = () => {
     formData.append('media_file', form.media_file); // New field
 
     // Adjust this based on your actual API route for categories
-    form.post(route('admin.categories.update', { id: props.category.id }), {
+    form.post(route('admin.categories.update', { category: props.category.id }), {
         body: formData
     });
 };
 
 const destroy = () => {
-    form.delete(route('admin.categories.destroy', { id: props.category.id }));
+    form.delete(route('admin.categories.destroy', { category: props.category.id }));
 }
 </script>

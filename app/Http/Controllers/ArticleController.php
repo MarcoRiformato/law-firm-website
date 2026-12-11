@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Article;
 use App\Models\Media;
+use App\Models\Category;
 use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
@@ -15,7 +16,10 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        $articles = Article::with(['media', 'user'])->orderBy('created_at', 'desc')->get();
+        $articles = Article::with(['media', 'user'])
+            ->where('status', 'published')
+            ->orderBy('created_at', 'desc')
+            ->get();
         return Inertia::render('Articles/Index', [
             'articles' => $articles
         ]);
@@ -26,7 +30,9 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Admin/Articles/Create');
+        return Inertia::render('Admin/Articles/Create', [
+            'categories' => Category::orderBy('name')->get(['id', 'name']),
+        ]);
     }
 
     /**
@@ -36,25 +42,21 @@ class ArticleController extends Controller
     {
         // Validation Rules
         $validatedData = $request->validate([
-            'title' => 'nullable|string',
+            'title' => 'required|string|max:255',
             'meta_description' => 'nullable|string',
             'slug' => 'nullable|string|unique:articles,slug',
             'body' => 'nullable|string',
-            'status' => 'nullable|in:draft,published',
-            'category_id' => 'nullable|exists:categories,id',
+            'status' => 'required|in:draft,published',
+            'category_id' => 'required|exists:categories,id',
             'media_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp,mp4,mp3,pdf|max:10240',
         ]);
 
-        if ($validatedData['category_id'] !== null) {
-            $articleData['category_id'] = $validatedData['category_id'];
-        }
-    
         // Create New Article
         $article = Article::create([
             'title' => $validatedData['title'],
-            'meta_description' => $validatedData['meta_description'],
-            'slug' => $validatedData['slug'],
-            'body' => $validatedData['body'],
+            'meta_description' => $validatedData['meta_description'] ?? null,
+            'slug' => $validatedData['slug'] ?? null ?: $this->uniqueSlug($validatedData['title']),
+            'body' => $validatedData['body'] ?? null,
             'status' => $validatedData['status'],
             'category_id' => $validatedData['category_id'],
             'user_id' => auth()->id(),
@@ -95,10 +97,16 @@ class ArticleController extends Controller
      */
     public function show($article_id)
     {
-        $article = Article::with('media')->find($article_id);
-    
-        // Fetch 3 random articles, excluding the current one and with media
+        $article = Article::with('media')->findOrFail($article_id);
+
+        // Drafts are visible only to admins (preview)
+        if ($article->status !== 'published' && !(auth()->check() && auth()->user()->isAdmin())) {
+            abort(404);
+        }
+
+        // Fetch 3 random published articles, excluding the current one
         $randomArticles = Article::where('id', '!=', $article_id)
+            ->where('status', 'published')
             ->with('media')
             ->inRandomOrder()
             ->limit(3)
@@ -117,7 +125,8 @@ class ArticleController extends Controller
     {
         $article->load('media');
         return Inertia::render('Admin/Articles/Edit', [
-            'article' => $article
+            'article' => $article,
+            'categories' => Category::orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -127,18 +136,18 @@ class ArticleController extends Controller
     public function update(Request $request, Article $article)
     {
         $request->validate([
-            'title' => 'nullable|string',
+            'title' => 'required|string|max:255',
             'meta_description' => 'nullable|string',
             'slug' => 'nullable|string|unique:articles,slug,' . $article->id,
             'body' => 'nullable|string',
-            'status' => 'nullable|in:draft,published',
-            'category_id' => 'nullable|exists:categories,id',
+            'status' => 'required|in:draft,published',
+            'category_id' => 'required|exists:categories,id',
             'media_file' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp,mp4,mp3,pdf|max:10240',
         ]);
     
         $article->title = $request->input('title');
         $article->meta_description = $request->input('meta_description');
-        $article->slug = $request->input('slug');
+        $article->slug = $request->input('slug') ?: $this->uniqueSlug($request->input('title'), $article->id);
         $article->body = $request->input('body');
         $article->status = $request->input('status');
         $article->category_id = $request->input('category_id');
@@ -147,14 +156,18 @@ class ArticleController extends Controller
         if ($request->hasFile('media_file')) {
             $file = $request->file('media_file');
         
-            // Delete old cover photo if exists
-            Media::where('article_id', $article->id)->delete();
+            // Delete old cover photo (file and record) if exists
+            foreach ($article->media as $old) {
+                Storage::disk('public')->delete($old->filepath);
+                $old->delete();
+            }
         
             $path = $file->store('media', 'public');
         
             $media = new Media();
             $media->filename = $file->getClientOriginalName();
             $media->filepath = $path;
+            $media->filetype = $this->determineFileType($file->getClientMimeType());
             $media->article_id = $article->id;
             $media->save();
         
@@ -170,9 +183,9 @@ class ArticleController extends Controller
  */
     public function destroy($article_id)
     {
-        $article = Article::with('media')->find($article_id);
-        
-        if ($article && $article->media) {
+        $article = Article::with('media')->findOrFail($article_id);
+
+        if ($article->media) {
             foreach ($article->media as $media) {
                 Storage::disk('public')->delete($media->filepath);
                 $media->delete();
@@ -188,10 +201,9 @@ class ArticleController extends Controller
     {
         $article = Article::with('media')->find($article_id);
 
-        if ($article && $article->media) {
-            $media = $article->media->first();
+        $media = $article ? $article->media->first() : null;
+        if ($media) {
             Storage::disk('public')->delete($media->filepath);
-
             $media->delete();
         }
         
@@ -201,4 +213,16 @@ class ArticleController extends Controller
 
     
 
+
+    private function uniqueSlug(string $title, ?int $ignoreId = null): string
+    {
+        $base = \Illuminate\Support\Str::slug($title) ?: 'articolo';
+        $slug = $base;
+        $n = 2;
+        while (Article::withTrashed()->where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $slug = $base.'-'.$n++;
+        }
+
+        return $slug;
+    }
 }

@@ -19,6 +19,7 @@
                             <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold sm:pl-0" style="max-width: 200px;">Titolo</th>
                             <th scope="col" class="hidden md:table-cell px-3 py-3.5 text-left text-sm font-semibold">Autore</th>
                             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Categoria</th>
+                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Stato</th>
                             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold">Data</th>
                             <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-0">
                                 <span class="sr-only">Edit</span>
@@ -31,14 +32,7 @@
                                 {{ article.title }}
                             </td>
                             <td class="hidden md:table-cell px-3 py-4 text-sm">
-                                <div class="flex items-center">
-                                    <div class="h-11 w-11 flex-shrink-0">
-                                        <img class="rounded-full" :src="'https://picsum.photos/100'" />
-                                    </div>
-                                    <div class="ml-3">
-                                        {{ article.user.name }}
-                                    </div>
-                                </div>
+                                {{ article.user ? article.user.name : '—' }}
                             </td>
                             <td
                             v-if="article.category" 
@@ -49,7 +43,11 @@
                                 Senza categoria
                             </td>
                             <td class="px-3 py-4 text-sm">
-                                {{ new Date(article.created_at).toLocaleDateString() }}
+                                <span v-if="article.status === 'published'" class="badge badge-success">Pubblicato</span>
+                                <span v-else class="badge badge-warning">Bozza</span>
+                            </td>
+                            <td class="px-3 py-4 text-sm">
+                                {{ new Date(article.created_at).toLocaleDateString('it-IT') }}
                             </td>
                             <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0">
                                 <button @click.stop="$inertia.visit(route('admin.articles.edit', article.id))" class="btn btn-secondary">Modifica</button>

@@ -15,6 +15,7 @@
                 <div class="mt-2">
                     <input v-model="form.title" type="text" placeholder="Scrivi il titolo" class=" input input-bordered input-primary  max-w-xs" />
                 </div>
+                <p v-if="form.errors.title" class="mt-1 text-sm text-red-600">{{ form.errors.title }}</p>
             </div>
             <div class="sm:col-span-3">
                 <label for="cover-photo" class="block font-medium leading-6">Immagine</label>
@@ -63,7 +64,7 @@
 
         <!-- Status & Category -->
         <div class="sm:col-span-3">
-            <label for="status" class="block font-medium leading-6">Status</label>
+            <label for="status" class="block font-medium leading-6">Stato</label>
             <div class="mt-2">
                 <select v-model="form.status" class="input input-bordered input-primary w-full max-w-xs">
                     <option value="draft">In elaborazione</option>
@@ -79,6 +80,7 @@
                     <option v-for="category in categories" :key="category.id" :value="category.id">{{ category.name }}</option>
                 </select>
             </div>
+            <p v-if="form.errors.category_id" class="mt-1 text-sm text-red-600">{{ form.errors.category_id }}</p>
         </div>
 
     </div>
@@ -87,9 +89,9 @@
 </div>
 
 <div class="mt-6 flex items-center justify-between gap-x-6">
-        <button @click="destroy" type="button" class="btn btn-error">Cancella</button>
+        <button @click="destroy" type="button" class="btn btn-error">Elimina articolo</button>
         <button @click="$inertia.visit(route('admin.articles.index'))" type="button" class="btn btn-secondary">Annulla</button>
-        <button @click="submit" type="submit" :disabled="form.processing" class="btn btn-primary ">Salva</button>
+        <button @click="submit" type="button" :disabled="form.processing" class="btn btn-primary ">Salva</button>
     </div>
 </form>
 </div>
@@ -101,9 +103,8 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import { Inertia } from '@inertiajs/inertia';
 
 
 const props = defineProps({
@@ -129,14 +130,7 @@ const deletePreview = () => {
 };
 
 const deleteImage = () => {
-    let articleId = props.article.id;
-    console.log(articleId);
-
-    try {
-    Inertia.delete(route('admin.articles.destroy.image', { article: articleId }));
-} catch (error) {
-    console.error("Error deleting image:", error);
-}
+    router.delete(route('admin.articles.destroy.image', { article: props.article.id }), { preserveScroll: true });
 
 };
 
@@ -155,26 +149,15 @@ const handleFileChange = (event) => {
 };
 
 const submit = () => {
-    const formData = new FormData();
-    formData.append('title', form.title);
-    formData.append('meta_description', form.meta_description);
-    formData.append('slug', form.slug);
-    formData.append('body', form.body);
-    formData.append('status', form.status);
-    formData.append('category_id', form.category_id);
-
-    if (form.media_file) {
-        formData.append('media_file', form.media_file);
-    }
-
-    // You'll need to adjust this based on your actual API route
-    form.post(route('admin.articles.update', { id: props.article.id }), {
-        body: formData
+    form.post(route('admin.articles.update', { article: props.article.id }), {
+        forceFormData: true,
     });
 };
 
-const destroy = () =>{
-        form.delete(route('admin.articles.destroy', {id: props.article.id}));
+const destroy = () => {
+    if (confirm('Eliminare definitivamente questo articolo?')) {
+        form.delete(route('admin.articles.destroy', { article: props.article.id }));
     }
+};
 
 </script>

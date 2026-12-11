@@ -69,30 +69,10 @@
     
         <div >
       <!-- Form laterale -->
-      <div style="height: 600px;" class="bg-neutral-content p-4 my-4 me-4 rounded-lg shadow-lg " >
+      <div class="bg-neutral-content p-4 my-4 me-4 rounded-lg shadow-lg " >
         <h2 class="text-xl font-bold mb-4 text-info">Se desideri un parere o hai bisogno di assistenza legale, contattaci!</h2>
         <p class="mb-4">Telefona al n. <strong>010 541259</strong> oppure compila il form</p>
-        <form class="space-y-4">
-          <div>
-            <label for="name" class="block text-sm font-bold">Nome</label>
-            <input type="text" id="name" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo nome">
-          </div>
-          <div>
-            <label for="surname" class="block text-sm font-bold">Cognome</label>
-            <input type="text" id="surname" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo cognome">
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-bold">Email</label>
-            <input type="email" id="email" class="w-full p-2 rounded border border-gray-600" placeholder="La tua email">
-          </div>
-          <div>
-            <label for="message" class="block text-sm font-bold">Messaggio</label>
-            <textarea id="message" rows="4" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo messaggio"></textarea>
-          </div>
-          <button type="submit" class="w-full btn-primary text-white font-bold py-2 px-4 rounded">
-            Richiedi informazioni
-          </button>
-        </form>
+        <ContactForm variant="card" />
       </div>
   </div>
     
@@ -102,6 +82,8 @@
     <script setup>
     
     import AppLayout from '@/Layouts/AppLayout.vue';
+    
+    import ContactForm from '@/Components/ContactForm.vue';
     import { ref } from 'vue';
     
     const currentArticleUrl = ref(window.location.href);

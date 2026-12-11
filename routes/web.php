@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\AdminController;
@@ -23,22 +22,16 @@ use App\Http\Controllers\EmailController;
 |
 */
 
-Route::get('/', function () {
-    return Inertia::render('Dashboard', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
 Route::get('/', [HomeController::class, 'dashboard'])->name('/');
 
 Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
-Route::get('cases', [CaseStudyController::class, 'index'])->name('cases.index');
+// La sezione "casi studio" non è pubblicata (manca la pagina elenco): si rimanda alla home.
+Route::redirect('cases', '/', 302)->name('cases.index');
 Route::get('cases/{caseItem}', [CaseStudyController::class, 'show'])->name('cases.show');
 Route::get('services', [ServiceController::class, 'index'])->name('services.index');
-Route::get('services/{service}', [ServiceController::class, 'show'])->name('services.show');
+// La vecchia pagina di dettaglio servizio era un template di esempio: si rimanda all'elenco.
+Route::redirect('services/{service}', '/services', 301)->name('services.show');
 
 Route::get('/lo-studio', function () {
     return Inertia::render('About');
@@ -47,7 +40,16 @@ Route::get('/contatti', function () {
     return Inertia::render('Contacts');
 })->name('contacts');
 
-Route::post('/send-email', [EmailController::class, 'send'])->name('send.email');
+Route::get('/privacy-policy', function () {
+    return Inertia::render('Legal/PrivacyPolicy');
+})->name('privacy');
+Route::get('/cookie-policy', function () {
+    return Inertia::render('Legal/CookiePolicy', [
+        'sessionCookie' => config('session.cookie'),
+    ]);
+})->name('cookies');
+
+Route::post('/send-email', [EmailController::class, 'send'])->middleware('throttle:5,10')->name('send.email');
 
 //Services index pages
 Route::get('appalti', [ServiceController::class, 'appalti'])->name('services.appalti');
@@ -73,7 +75,7 @@ Route::get('/difesa_tar', function () {
     ]);
 })->name('difesa_tar');
 
-Route::get('/contenziosi-civili', function () {
+Route::get('/difesa-contenziosi-civili', function () {
     return Inertia::render('Services/Detail/Difesa/ContenziosiCivili', [
         'meta' => [
             'title' => 'Contenziosi Civili in Appalti | Studio Legale Giuseppe Inglese',
@@ -81,7 +83,7 @@ Route::get('/contenziosi-civili', function () {
             'keywords' => 'contenziosi civili, appalti pubblici, appalti privati, risoluzione contrattuale, risarcimento danni, Tribunale, Corte d\'Appello, Cassazione, Genova',
         ],
     ]);
-})->name('contenziosi_civili');
+})->name('difesa_contenziosi_civili');
 
 Route::get('/arbitrati', function () {
     return Inertia::render('Services/Detail/Difesa/Arbitrati', [
@@ -122,11 +124,6 @@ Route::get('/collegio-consultivo-tecnico', function () {
             'keywords' => 'Collegio Consultivo Tecnico, CCT, appalti pubblici, lavori pubblici, esecuzione contratto, Genova, assistenza legale',
         ],
     ]);
-})->name('cct');
-
-//Altri servizi ++++++++++++++++++++++++++++++++++++++++++++
-Route::get('/altri-servizi', function () {
-    return Inertia::render('Services/Detail/Controversie/CCT');
 })->name('cct');
 
 //Partenariato ++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -204,10 +201,9 @@ Route::get('/diritti-reali', function () {
 
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Route::view('/servizi', 'services')->name('services');
-Route::view('/faq', 'faq')->name('faq');
+Route::redirect('/servizi', '/services', 301);
 
-Route::namespace('Admin')->prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     
     //Admin Indexes    
     Route::get('admindashboard', [AdminController::class, 'index'])->name('admin.admindashboard');
@@ -231,7 +227,7 @@ Route::namespace('Admin')->prefix('admin')->middleware(['auth', 'admin'])->group
     Route::get('/categories.{category}/edit', [CategoryController::class, 'edit'])->name('admin.categories.edit');
     Route::post('/categories/{category}', [CategoryController::class, 'update'])->name('admin.categories.update');
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
-    Route::delete('/categproes/{category}/image', [CategoryController::class, 'destroyImage'])->name('admin.categproes.destroy.image');
+    Route::delete('/categories/{category}/image', [CategoryController::class, 'destroyImage'])->name('admin.categories.destroy.image');
 
     //Cases routes
     Route::get('/cases.create', [CaseStudyController::class, 'create'])->name('admin.cases.create');
@@ -239,7 +235,7 @@ Route::namespace('Admin')->prefix('admin')->middleware(['auth', 'admin'])->group
     Route::get('/cases.{case}/edit', [CaseStudyController::class, 'edit'])->name('admin.cases.edit');
     Route::post('/cases/{case_study}', [CaseStudyController::class, 'update'])->name('admin.cases.update');
     Route::delete('/cases/{case}', [CaseStudyController::class, 'destroy'])->name('admin.cases.destroy');
-    Route::delete('/cases/{case_study}/{caseId}', [CaseStudyController::class, 'destroyImage'])->name('admin.cases.destroy.image');
+    Route::delete('/cases/{case_study}/image', [CaseStudyController::class, 'destroyImage'])->name('admin.cases.destroy.image');
 
     //Services routes
     Route::get('/services.create', [ServiceController::class, 'create'])->name('admin.services.create');
@@ -247,7 +243,6 @@ Route::namespace('Admin')->prefix('admin')->middleware(['auth', 'admin'])->group
     Route::get('/services.{service}/edit', [ServiceController::class, 'edit'])->name('admin.services.edit');
     Route::post('/services/{service}', [ServiceController::class, 'update'])->name('admin.services.update');
     Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('admin.services.destroy');
-    Route::delete('/services/{service}/image', [ServiceController::class, 'destroyImage'])->name('admin.services.destroy.image');
     
     //Testimonials routes
     Route::get('/testimonials.create', [TestimonialController::class, 'create'])->name('admin.testimonials.create');

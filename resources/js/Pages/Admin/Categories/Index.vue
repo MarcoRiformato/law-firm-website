@@ -7,9 +7,8 @@
   </div>
   <ul role="list" class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 px-4">
     <li v-for="category in categories" :key="category.id" class="col-span-1 flex flex-col divide-y divide-gray-200 rounded-lg bg-gray-800 text-center shadow">
-      <div class="flex flex-1 flex-col p-8" @click="$inertia.visit(route('admin.categories.show', article.id))">
-        <img class="mx-auto h-32 w-32 flex-shrink-0 rounded-full" src="https://picsum.photos/400" alt="" />
-        <h3 class="mt-6 font-medium text-info">{{ category.name }}</h3>
+      <div class="flex flex-1 flex-col p-8" @click="$inertia.visit(route('admin.categories.edit', category.id))">
+        <h3 class="font-medium text-info">{{ category.name }}</h3>
         <dl class="mt-1 flex flex-grow flex-col justify-between">
           <dd class="text-sm" v-html="category.description" ></dd>
           <dt class="sr-only">Role</dt>

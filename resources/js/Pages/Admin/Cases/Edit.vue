@@ -90,7 +90,7 @@
     <div class="mt-6 flex items-center justify-between gap-x-6">
             <button @click="destroy" type="button" class="btn btn-error">Cancella</button>
             <button @click="$inertia.visit(route('admin.cases.index'))" type="button" class="btn btn-secondary">Annulla</button>
-            <button @click="submit" type="submit" :disabled="form.processing" class="btn btn-primary ">Salva</button>
+            <button @click="submit" type="button" :disabled="form.processing" class="btn btn-primary ">Salva</button>
         </div>
     </form>
     </div>
@@ -102,9 +102,8 @@
     <script setup>
     import AppLayout from '@/Layouts/AppLayout.vue';
     import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-    import { useForm } from '@inertiajs/vue3';
+    import { useForm, router } from '@inertiajs/vue3';
     import { ref } from 'vue';
-    import { Inertia } from '@inertiajs/inertia';
     
     
     const props = defineProps({
@@ -134,7 +133,7 @@
         console.log(caseId);
     
         try {
-        Inertia.delete(route('admin.cases.destroy.image', { case_study: caseId }));
+        router.delete(route('admin.cases.destroy.image', { case_study: caseId }));
         } catch (error) {
             console.error("Error deleting image:", error);
         }
@@ -166,13 +165,13 @@
             formData.append('media_file', form.media_file);
         }
     
-        form.post(route('admin.cases.update', { id: props.case_study.id }), {
+        form.post(route('admin.cases.update', { case_study: props.case_study.id }), {
             body: formData
         });
     };
     
     const destroy = () =>{
-            form.delete(route('admin.cases.destroy', {id: props.case_study.id}));
+            form.delete(route('admin.cases.destroy', { case: props.case_study.id }));
     }
     
     </script>

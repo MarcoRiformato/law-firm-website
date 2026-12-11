@@ -36,7 +36,7 @@ class CategoryController extends Controller
     {
         // Validation Rules
         $validatedData = $request->validate([
-            'name' => 'nullable|string|max:255',
+            'name' => 'required|string|max:255',
             'slug' => 'nullable|string|unique:categories,slug',
             'description' => 'nullable|string',
             'meta_description' => 'nullable|string|max:255',
@@ -106,7 +106,7 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $request->validate([
-            'name' => 'nullable|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
             'slug' => 'nullable|string|unique:categories,slug,' . $category->id,

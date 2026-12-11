@@ -6,14 +6,20 @@ import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { defineComponent, h } from 'vue'
+import { PhoneIcon } from '@heroicons/vue/24/outline';
+import CookieBanner from '@/Components/CookieBanner.vue';
+import OfficeMap from '@/Components/OfficeMap.vue';
 
-defineProps({
-title: String,
-});
+const openCookiePreferences = () => window.openCookiePreferences && window.openCookiePreferences();
 
 const page = usePage()
-const meta = computed(() => page.props.meta)
+const props = defineProps({
+    title: String,
+});
+
+// Page-specific meta (passed as `meta` prop from routes) overrides the shared defaults.
+const meta = computed(() => ({ ...(page.props.metaDefaults || {}), ...(page.props.meta || {}) }))
+const pageTitle = computed(() => (page.props.meta && page.props.meta.title) || props.title || meta.value.title)
 
 const showingNavigationDropdown = ref(false);
 
@@ -30,50 +36,29 @@ const logout = () => {
 router.post(route('logout'));
 };
 
-const navigation = {
-social: [
-{
-    name: 'Linkedin',
-    href: '#',
-    icon: defineComponent({
-    render: () =>
-        h('svg', { fill: 'blue', viewBox: '0 0 24 24' }, [
-        h('path', {
-            'fill-rule': 'evenodd',
-            d: 'M21,21H17V14.25C17,13.19 15.81,12.31 14.75,12.31C13.69,12.31 13,13.19 13,14.25V21H9V9H13V11C13.66,9.93 15.36,9.24 16.5,9.24C19,9.24 21,11.28 21,13.75V21M7,21H3V9H7V21M5,3A2,2 0 0,1 7,5A2,2 0 0,1 5,7A2,2 0 0,1 3,5A2,2 0 0,1 5,3Z',
-            'clip-rule': 'evenodd',
-        }),
-        ]),
-    }),
-},
-],
-}
 
-/*function openCalendlyPopup(event) {
-  event.preventDefault();
-  Calendly.initPopupWidget({ url: 'https://calendly.com/marco-riformato/incontro-di-valutazione' });
-}*/
 
 </script>
 
 <template>
     <div>
-    <Head :title="title" />
-    <title>{{ meta.title }}</title>
-    <meta name="description" :content="meta.description">
-    <meta name="keywords" :content="meta.keywords">
-    <meta name="author" :content="meta.author">
-    <meta property="og:title" :content="meta.title">
-    <meta property="og:description" :content="meta.description">
+    <Head :title="pageTitle">
+        <meta head-key="description" name="description" :content="meta.description">
+        <meta head-key="keywords" name="keywords" :content="meta.keywords">
+        <meta head-key="author" name="author" :content="meta.author">
+        <meta head-key="og:title" property="og:title" :content="pageTitle">
+        <meta head-key="og:description" property="og:description" :content="meta.description">
+        <meta head-key="og:type" property="og:type" content="website">
+    </Head>
     <Banner />
     
     <div>
         <nav class="sticky top-0 z-50 border-b border-gray-100 bg-secondary ">
 
         <div class="container mx-auto justify-between items-center hidden sm:flex text-white">
-            <div class="flex-shrink-0 flex items-center" @click="$inertia.visit(route('/'))">
-                <img src="inglese_logo.png" height="50" width="200" alt="Logo">
-            </div>
+            <Link :href="route('/')" class="flex-shrink-0 flex items-center">
+                <img src="/inglese_logo.png" height="50" width="200" alt="Studio Legale Avv. Giuseppe Inglese">
+            </Link>
         
             <NavLink class="text-xl" :href="route('services.index')">
                 Aree di attività
@@ -93,7 +78,6 @@ social: [
 
             <div class="space-x-12 flex items-center">
 
-            <!--<button href="#" class="btn btn-primary" @click.prevent="openCalendlyPopup">Contattaci</button>-->
             <div class="py-2 hidden lg:block">Chiamaci 📞<br /><b>010 541259</b></div>
             </div>
         </div>
@@ -103,8 +87,11 @@ social: [
         </div>
     
         <!-- Hamburger -->
-        <div class="-mr-2 flex items-center sm:hidden">
-        <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out" @click="showingNavigationDropdown = ! showingNavigationDropdown">
+        <div class="flex items-center justify-between px-4 py-2 sm:hidden">
+        <Link :href="route('/')" class="flex items-center">
+            <img src="/inglese_logo.png" height="40" width="160" class="h-10 w-auto" alt="Studio Legale Avv. Giuseppe Inglese">
+        </Link>
+        <button type="button" :aria-expanded="showingNavigationDropdown ? 'true' : 'false'" aria-label="Apri o chiudi il menu" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-white/20 focus:outline-none focus:bg-white/20 transition duration-150 ease-in-out" @click="showingNavigationDropdown = ! showingNavigationDropdown">
             <svg
                 class="h-6 w-6"
                 stroke="currentColor"
@@ -141,19 +128,19 @@ social: [
                     Aree di attività
                 </ResponsiveNavLink>
 
-                <ResponsiveNavLink >
-                    Chi siamo
+                <ResponsiveNavLink :href="route('about')">
+                    Lo studio
                 </ResponsiveNavLink>
 
                 <ResponsiveNavLink  :href="route('articles.index')">
-                    Blog
+                    Notizie & aggiornamenti
                 </ResponsiveNavLink>
 
                 <ResponsiveNavLink  :href="route('contacts')">
                     Contatti
                 </ResponsiveNavLink>
 
-                <template v-if="$page.props.auth.user && $page.props.auth.user.is_admin !== 0">
+                <template v-if="$page.props.auth.user && $page.props.auth.user.is_admin">
                     <div class="border-t"></div>
                     <ResponsiveNavLink class="text-red-600" :href="route('admin.admindashboard')" :active="route().current('admin.admindashboard')">
                         Sezione admin
@@ -285,16 +272,16 @@ social: [
               <h3 class="text-sm font-semibold leading-6 text-gray-900">Assistenza e difesa per enti pubblici, imprese e operatori economici</h3>
               <ul role="list" class="mt-6 space-y-4">
                 <li class="pt-2">
-                  <a href="difesa_tar" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Gestione di contenziosi presso TAR e Consiglio di Stato</a>
+                  <a href="/difesa_tar" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Gestione di contenziosi presso TAR e Consiglio di Stato</a>
                 </li>
                 <li>
-                    <a href="contenziosi_civili" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale in Contenziosi civili</a>
+                    <a href="/difesa-contenziosi-civili" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale in Contenziosi civili</a>
                 </li>
                 <li>
-                    <a href="arbitrati" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Servizi di arbitrato per appalti e lavori pubblici</a>
+                    <a href="/arbitrati" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Servizi di arbitrato per appalti e lavori pubblici</a>
                 </li>
                 <li>
-                    <a href="proc_anac" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale nei procedimenti ANAC</a>
+                    <a href="/proc_anac" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale nei procedimenti ANAC</a>
                 </li>
               </ul>
             </div>
@@ -304,10 +291,10 @@ social: [
               <h3 class="text-sm font-semibold leading-6 text-gray-900">Soluzioni stragiudiziali per controversie negli appalti pubblici e Collegio Consultivo Tecnico</h3>
               <ul role="list" class="mt-6 space-y-4">
                 <li class="pt-2">
-                  <a href="stragiudiziali-appalti" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Soluzioni stragiudiziali delle controversie negli appalti pubblici</a>
+                  <a href="/stragiudiziali-appalti" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Soluzioni stragiudiziali delle controversie negli appalti pubblici</a>
                 </li>
                 <li>
-                    <a href="collegio-consultivo-tecnico" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Collegio Consultivo Tecnico</a>
+                    <a href="/collegio-consultivo-tecnico" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Collegio Consultivo Tecnico</a>
                 </li>
               </ul>
             </div>
@@ -315,16 +302,16 @@ social: [
               <h3 class="text-sm font-semibold leading-6 text-gray-900">Partenariato Pubblico-Privato e Project Financing</h3>
               <ul role="list" class="mt-6 space-y-4">
                 <li class="pt-2">
-                  <a href="gestione-contenziosi-tar-consiglio-di-stato" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Gestione di contenziosi presso TAR e Consiglio di Stato</a>
+                  <a href="/gestione-contenziosi-tar-consiglio-di-stato" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Gestione di contenziosi presso TAR e Consiglio di Stato</a>
                 </li>
                 <li>
-                    <a href="contenziosi-civili" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale in contenziosi civili</a>
+                    <a href="/contenziosi-civili" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale in contenziosi civili</a>
                 </li>
                 <li>
-                    <a href="arbitrato-appalti" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Servizi di arbitrato per appalti e lavori pubblici</a>
+                    <a href="/arbitrato-appalti" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Servizi di arbitrato per appalti e lavori pubblici</a>
                 </li>
                 <li>
-                    <a href="procedimenti-anac" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale nei procedimenti ANAC</a>
+                    <a href="/procedimenti-anac" class="text-sm leading-6 text-blue-500 hover:text-blue-800">Assistenza legale nei procedimenti ANAC</a>
                 </li>
               </ul>
             </div>
@@ -351,51 +338,31 @@ social: [
                 <p class="mt-4">Lun-Ven 9:00-13:30 e 15:00-18:30</p>
                 <p>Via alla Porta degli Archi 3</p>
                 <p>16121 Genova</p>
-                <div>
-                    <p class="mt-4">E-mail: <span onclick="my_modal_2.showModal()" style="color: blue; cursor: pointer; text-decoration: underline;">segreteria@avvocatoinglese.it</span></p>
-
-                    <dialog id="my_modal_2" class="modal">
-                    <div class="modal-box">
-                        <h3 class="font-bold text-lg">Email copiata!</h3>
-                    </div>
-                    <form method="dialog" class="modal-backdrop">
-                        <button>close</button>
-                    </form>
-                    </dialog>
-                </div>
-                <div>
-                    <p class="mt-4">PEC: <span onclick="my_modal_3.showModal()" style="color: blue; cursor: pointer; text-decoration: underline;">giuseppe.inglese@ordineavvgenova.it</span></p>
-
-                    <dialog id="my_modal_3" class="modal">
-                    <div class="modal-box">
-                        <h3 class="font-bold text-lg">PEC copiata!</h3>
-                    </div>
-                    <form method="dialog" class="modal-backdrop">
-                        <button>close</button>
-                    </form>
-                    </dialog>
-                </div>
+                <p class="mt-4">E-mail: <a href="mailto:segreteria@avvocatoinglese.it" class="text-blue-700 underline hover:text-blue-900">segreteria@avvocatoinglese.it</a></p>
+                <p class="mt-2">PEC: <a href="mailto:giuseppe.inglese@ordineavvgenova.it" class="text-blue-700 underline hover:text-blue-900">giuseppe.inglese@ordineavvgenova.it</a></p>
               </div>
             </div>
           </div>
         </div>
         <div class="mt-12 sm:mt-16 md:mt-0">
-            <div class="max-w-full overflow-hidden text-red w-500" style="height: 300px;">
-                <div id="google-maps-canvas" class="h-full w-full max-w-full">
-                    <iframe class="h-full w-full border-0" frameborder="0" src="https://www.google.com/maps/embed/v1/place?q=avvocato+giuseppe+inglese+genova&key=AIzaSyBa0zawIdg8MW3ZPV43rxx4VvCczwerS2g"></iframe>
-                </div>
-            </div>
+            <OfficeMap />
         </div>
       </div>
     </div>
   </div>
   <div style="text-decoration-skip-ink: none;" class="text-stone-200 float-left text-lg py-4 relative align-top inline-block w-full bg-secondary">
   <div class="max-w-full m-0 text-stone-300">
-    <p class="text-center"><span>P.I. 03005360106 |</span><a href="https://www.iubenda.com/privacy-policy/41039110">Privacy policy</a><span>|</span><a href="https://www.iubenda.com/privacy-policy/41039110/cookie-policy"> CookiePolicy</a></p>
+    <p class="text-center px-4">
+        <span>Studio Legale Avv. Giuseppe Inglese – P.I. 03005360106</span>
+        <span class="mx-2">|</span><Link :href="route('privacy')" class="hover:underline">Privacy Policy</Link>
+        <span class="mx-2">|</span><Link :href="route('cookies')" class="hover:underline">Cookie Policy</Link>
+        <span class="mx-2">|</span><button type="button" class="hover:underline" @click="openCookiePreferences">Preferenze cookie</button>
+    </p>
   </div>
 </div>
 
 </footer>
 
+<CookieBanner />
 </div>
 </template>

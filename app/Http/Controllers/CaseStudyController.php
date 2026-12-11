@@ -11,17 +11,6 @@ use Illuminate\Support\Facades\Storage;
 class CaseStudyController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $cases = CaseStudy::with(['media', 'category'])->orderBy('created_at', 'desc')->get();
-        return Inertia::render('Cases/Index', [
-            'cases' => $cases
-        ]);
-    }
-
-    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -112,16 +101,15 @@ class CaseStudyController extends Controller
      */
     public function show($case_id)
     {
-    
-        // Fetch 3 random articles, excluding the current one and with media
+        $case_study = CaseStudy::with('media', 'category')->findOrFail($case_id);
+
+        // Fetch 3 random cases, excluding the current one and with media
         $randomCases = CaseStudy::where('id', '!=', $case_id)
             ->with('media')
             ->inRandomOrder()
             ->limit(3)
             ->get();
 
-        $case_study = CaseStudy::with('media', 'category')->find($case_id);
-        //$categories = Category::all();
         return Inertia::render('Cases/Show', [
             'case_study' => $case_study,
             'randomCases' => $randomCases

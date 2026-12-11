@@ -21,11 +21,6 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function secondaryIndex()
-    {
-        return Inertia::render('Services/SecondaryIndex');
-    }
-
     public function appalti()
     {
         return Inertia::render('Services/IndexAppalti', [
@@ -170,22 +165,6 @@ class ServiceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($service_id)
-    {
-        $service = Service::find($service_id);
-    
-        // Fetch 3 random services, excluding the current one and with media
-        $randomServices = Service::where('id', '!=', $service_id)
-            ->inRandomOrder()
-            ->limit(3)
-            ->get();
-    
-        return Inertia::render('Services/Show', [
-            'service' => $service,
-            'randomServices' => $randomServices
-        ]);
-    }
-
     /**
      * Show the form for editing the specified resource.
      */

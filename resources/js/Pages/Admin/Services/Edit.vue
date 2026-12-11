@@ -68,7 +68,7 @@
         <div class="mt-6 flex items-center justify-between gap-x-6">
                 <button @click="destroy" type="button" class="btn btn-error">Cancella</button>
                 <button @click="$inertia.visit(route('admin.services.index'))" type="button" class="btn btn-secondary">Annulla</button>
-                <button @click="submit" type="submit" :disabled="form.processing" class="btn btn-primary ">Salva</button>
+                <button @click="submit" type="button" :disabled="form.processing" class="btn btn-primary ">Salva</button>
             </div>
         </form>
         </div> 
@@ -79,9 +79,8 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import { Inertia } from '@inertiajs/inertia';
 
 
 const props = defineProps({
@@ -109,13 +108,13 @@ const submit = () => {
     formData.append('category_id', form.category_id);
 
     console.log(form);
-    form.post(route('admin.services.update', { id: props.service.id }), {
+    form.post(route('admin.services.update', { service: props.service.id }), {
         body: formData
     });
 };
 
 const destroy = () =>{
-        form.delete(route('admin.services.destroy', {id: props.service.id}));
+        form.delete(route('admin.services.destroy', { service: props.service.id }));
 }
 
 </script>

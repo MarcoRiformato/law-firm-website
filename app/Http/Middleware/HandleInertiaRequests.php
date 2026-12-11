@@ -37,7 +37,16 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return array_merge(parent::share($request), [
-            //
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+            ],
+            // Default SEO meta; pages can override single keys with their own `meta` prop.
+            'metaDefaults' => [
+                'title' => 'Studio Legale Giuseppe Inglese | Genova',
+                'description' => 'Studio legale specializzato in appalti pubblici e privati, partenariati pubblico-privati e contenziosi amministrativi a Genova.',
+                'keywords' => 'appalti pubblici, appalti privati, diritto amministrativo, Genova, studio legale, contenziosi, partenariato pubblico-privato',
+                'author' => 'Avv. Giuseppe Inglese',
+            ],
         ]);
     }
 }

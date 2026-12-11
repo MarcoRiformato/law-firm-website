@@ -55,11 +55,10 @@
     </AppLayout>
     </template>
     <script setup>
-    import { useForm } from '@inertiajs/vue3';
+    import { useForm, router } from '@inertiajs/vue3';
     import AppLayout from '@/Layouts/AppLayout.vue';
     import AdminContainer from '@/Pages/Admin/AdminContainer.vue';
     import { ref } from 'vue';
-    import { Inertia } from '@inertiajs/inertia';
 
     const imagePreview = ref(null);
     const handleFileChange = (event) => {
@@ -103,7 +102,7 @@
         }
 
         // Submit the form data using Inertia
-        Inertia.post(route('admin.testimonials.store'), formData, {
+        router.post(route('admin.testimonials.store'), formData, {
             forceFormData: true, // Tell Inertia to send the request as `multipart/form-data`
             onSuccess: () => {
                 console.log('Form submitted successfully');

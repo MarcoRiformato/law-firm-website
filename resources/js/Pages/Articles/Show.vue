@@ -2,58 +2,11 @@
   <AppLayout title="Leggi articolo">
   <div style="max-width: 71.88rem;" class="text-stone-100 text-base justify-between px-8 flex w-full m-auto">
   <div class="order-2 pt-3 w-[32.2669%]">
-    <ul class="list-none">
-      <li class="list-item">
-        <p class="pb-7 text-center"><img src="https://osborneslaw.com/wp-content/uploads/2023/10/Firm-Logo-2.jpg" class="w-72 h-64" /></p>
-        <p class="pb-7 text-center"><strong class="font-bold">“Lo studio offre assistenza legale di alto livello. Sono le persone giuste, al momento giusto”
-        </strong></p>
-      </li>
-      <form action="#" method="POST" class="px-6 lg:px-6 py-4 my-4 bg-neutral rounded-md">
-        <p class="text-info text-2xl pb-4">Richiedi consulenza gratuita, senza impegno</p>
-        <div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
-          <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-            <div>
-              <label for="first-name" class="block text-sm font-semibold leading-6 text-white">Nome</label>
-              <div class="mt-2.5">
-                <input type="text" name="first-name" id="first-name" autocomplete="given-name" class="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6" />
-              </div>
-            </div>
-            <div>
-              <label for="last-name" class="block text-sm font-semibold leading-6 text-white">Cognome</label>
-              <div class="mt-2.5">
-                <input type="text" name="last-name" id="last-name" autocomplete="family-name" class="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6" />
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="email" class="block text-sm font-semibold leading-6 text-white">Email</label>
-              <div class="mt-2.5">
-                <input type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6" />
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="phone-number" class="block text-sm font-semibold leading-6 text-white">Numero di telefono</label>
-              <div class="mt-2.5">
-                <input type="tel" name="phone-number" id="phone-number" autocomplete="tel" class="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6" />
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="message" class="block text-sm font-semibold leading-6 text-white">Messaggio</label>
-              <div class="mt-2.5">
-                <textarea name="message" id="message" rows="4" class="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6" />
-              </div>
-            </div>
-          </div>
-          <div class="mt-8 flex justify-end">
-            <button type="submit" class="btn btn-primary">Richiedi informazioni</button>
-          </div>
-        </div>
-      </form>
-      <li class="pb-5 list-item">
-        <p class="pb-7 text-center">
-          <a href="https://www.familylawawards.com/" class="underline"><img src="https://osborneslaw.com/wp-content/uploads/2021/09/Law-Firm-of-the-Year-London-e1631022330689.jpg" class="cursor-pointer w-72 h-52" /></a>
-        </p>
-      </li>
-    </ul>
+    <div class="bg-neutral-content text-gray-900 p-4 my-4 rounded-lg shadow-lg">
+      <h2 class="text-xl font-bold mb-2 text-info">Hai bisogno di assistenza legale?</h2>
+      <p class="mb-4">Telefona al n. <strong>010 541259</strong> oppure scrivici.</p>
+      <ContactForm variant="card" />
+    </div>
   </div>
   <div>
     <div class=" px-6 py-8 lg:px-8">
@@ -72,7 +25,7 @@
             />
             <img 
               v-else 
-              src="placeholder.webp" 
+              src="/genova.webp" 
               style="width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 9;" 
               class="rounded-xl bg-gray-50" 
               alt="Article Image" 
@@ -140,6 +93,7 @@
 <script setup>
 
 import AppLayout from '@/Layouts/AppLayout.vue';
+import ContactForm from '@/Components/ContactForm.vue';
 import { ref } from 'vue';
 
 const currentArticleUrl = ref(window.location.href);

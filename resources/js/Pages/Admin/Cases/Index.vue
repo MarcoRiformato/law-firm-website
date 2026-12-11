@@ -33,7 +33,7 @@
                             <td class="hidden md:table-cell px-3 py-4 text-sm">
                                 <div class="flex items-center">
                                     <div class="h-11 w-11 flex-shrink-0">
-                                        <img class="rounded-full" :src="'https://picsum.photos/100'" />
+                                        
                                     </div>
                                     <div class="ml-3">
                                         

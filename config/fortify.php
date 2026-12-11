@@ -145,7 +145,9 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Registrazione pubblica disattivata: il sito non ha aree riservate agli utenti,
+        // gli account admin si creano da riga di comando (php artisan tinker).
+        // Features::registration(),
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

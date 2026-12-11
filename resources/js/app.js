@@ -8,10 +8,8 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import { QuillEditor } from '@vueup/vue-quill';
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
-const appName = import.meta.env.VITE_APP_NAME;
-
 createInertiaApp({
-    title: (title) => `${title} - Giuseppe Inglese`,
+    title: (title) => (title && title.includes('Inglese') ? title : `${title} | Studio Legale Giuseppe Inglese`),
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => h(App, props) })

@@ -59,7 +59,7 @@ const servizi = [
     icon: ChatBubbleLeftRightIcon,
     iconForeground: 'text-purple-700',
     iconBackground: 'bg-purple-50',
-    href: 'contenziosi_civili',
+    href: 'difesa_contenziosi_civili',
     description: 'Controversie innanzi a Tribunale, Corte d\'Appello e Cassazione relative all\'esecuzione di appalti pubblici e privati, adempimento, riserve, risoluzione e recesso del contratto, responsabilità per danni e richieste di risarcimento'
   },
   {

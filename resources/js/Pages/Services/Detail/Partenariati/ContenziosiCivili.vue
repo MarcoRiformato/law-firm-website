@@ -12,7 +12,7 @@
 
                 <p class="py-4">Nell'ambito dell'Assistenza Legale in Contenziosi Civili, lo studio è impegnato a fornire una rappresentanza legale senza pari di fronte a Tribunale, Corte d'Appello e Cassazione. La nostra profonda conoscenza delle questioni relative all'adempimento contrattuale, riserve, risoluzione e recesso del contratto, responsabilità per danni e richieste di risarcimento, ci permette di assicurare ai nostri clienti una gestione efficace e strategica delle vertenze.</p>
 
-                <p class="py-4">Il nostro impegno è rivolto a minimizzare l'impatto dei contenziosi sui progetti di Partenariato Pubblico-Privato e Project Financing, garantendo allo stesso tempo che i diritti e gli interessi dei nostri clienti siano protetti e valorizzati in ogni fase del procedimento legale. La nostra approccio è caratterizzato da una preparazione accurata e da una strategia su misura, pensata per risolvere le dispute in modo efficace, minimizzando i ritardi e i costi.</p>
+                <p class="py-4">Il nostro impegno è rivolto a minimizzare l'impatto dei contenziosi sui progetti di Partenariato Pubblico-Privato e Project Financing, garantendo allo stesso tempo che i diritti e gli interessi dei nostri clienti siano protetti e valorizzati in ogni fase del procedimento legale. Il nostro approccio è caratterizzato da una preparazione accurata e da una strategia su misura, pensata per risolvere le dispute in modo efficace, minimizzando i ritardi e i costi.</p>
 
                 <p class="mt-4 mb-16">Affidandosi allo studio legale Giuseppe Inglese, i nostri clienti beneficiano di una consulenza legale che integra competenze tecniche e una solida esperienza in contenziosi civili, con l'obiettivo di navigare con successo le complessità dei progetti di Partenariato Pubblico-Privato e Project Financing. Il nostro team di avvocati esperti si dedica con passione alla difesa dei vostri interessi, impegnandosi a fornire soluzioni legali innovative e strategiche per affrontare e superare le sfide legali, garantendo il successo dei vostri progetti.</p>
               </div>
@@ -69,30 +69,10 @@
     
         <div >
       <!-- Form laterale -->
-      <div style="height: 600px;" class="bg-neutral-content p-4 my-4 me-4 rounded-lg shadow-lg " >
+      <div class="bg-neutral-content p-4 my-4 me-4 rounded-lg shadow-lg " >
         <h2 class="text-xl font-bold mb-4 text-info">Se desideri un parere o hai bisogno di assistenza legale, contattaci!</h2>
         <p class="mb-4">Telefona al n. <strong>010 541259</strong> oppure compila il form</p>
-        <form class="space-y-4">
-          <div>
-            <label for="name" class="block text-sm font-bold">Nome</label>
-            <input type="text" id="name" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo nome">
-          </div>
-          <div>
-            <label for="surname" class="block text-sm font-bold">Cognome</label>
-            <input type="text" id="surname" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo cognome">
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-bold">Email</label>
-            <input type="email" id="email" class="w-full p-2 rounded border border-gray-600" placeholder="La tua email">
-          </div>
-          <div>
-            <label for="message" class="block text-sm font-bold">Messaggio</label>
-            <textarea id="message" rows="4" class="w-full p-2 rounded border border-gray-600" placeholder="Il tuo messaggio"></textarea>
-          </div>
-          <button type="submit" class="w-full btn-primary text-white font-bold py-2 px-4 rounded">
-            Richiedi informazioni
-          </button>
-        </form>
+        <ContactForm variant="card" />
       </div>
   </div>
     
@@ -102,6 +82,8 @@
     <script setup>
     
     import AppLayout from '@/Layouts/AppLayout.vue';
+    
+    import ContactForm from '@/Components/ContactForm.vue';
     import { ref } from 'vue';
     
     const currentArticleUrl = ref(window.location.href);

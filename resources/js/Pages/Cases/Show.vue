@@ -2,27 +2,11 @@
 <AppLayout title="Mostra caso">
 <div style="max-width: 71.88rem;" class="text-stone-100 text-base justify-between flex w-full m-auto">
 <div class="order-2 pt-36 w-[32.2669%]">
-  <ul class="list-none">
-    <li class="pb-5 list-item">
-      <p class="pb-7 text-center"><img src="https://www.thelawyersglobal.org/assets/images/badges/round/TLG-Legal-Award-Badge-2020@0.75x.png" class="w-72 h-64" /></p>
-      <p class="pb-7 text-center"><strong class="font-bold">“Lo studio offre assistenza legale di alto livello. Sono le persone giuste, al momento giusto”
-      </strong></p>
-    </li>
-    <li class="pb-5 list-item">
-      <p class="pb-7 text-center"><img src="https://www.soluzione-risarcimento.com/wp-content/uploads/2022/05/pas_premio_il_sole_24_ore_sigillo_2022.jpg" class="w-68 h-30" /></p>
-      <p class="pb-7 text-center"><strong class="font-bold">"Non posso che elogiare lo Studio Legale Rossi. Ho avuto bisogno di loro in diverse occasioni e sono sempre stati le persone giuste al momento giusto, dimostrando una vasta esperienza accumulata nel corso di tre generazioni di attività dello studio. Non potrei raccomandarli abbastanza!”</strong></p>
-    </li>
-    <li class="pb-5 list-item">
-      <p class="pb-7 text-center">
-        <a href="https://www.familylawawards.com/" class="underline"><img src="https://osborneslaw.com/wp-content/uploads/2021/09/Law-Firm-of-the-Year-London-e1631022330689.jpg" class="cursor-pointer w-72 h-52" /></a>
-      </p>
-    </li>
-    <li class="pb-5 list-item">
-      <p class="pb-7 text-center">
-        <a href="https://resolution.org.uk/" class="underline"><img src="https://osborneslaw.com/wp-content/uploads/2021/05/Resolution-Collaborative-logo-300x215-copy.png" class="cursor-pointer w-72 h-48" /></a>
-      </p>
-    </li>
-  </ul>
+  <div class="bg-neutral-content text-gray-900 p-4 my-4 rounded-lg shadow-lg">
+      <h2 class="text-xl font-bold mb-2 text-info">Hai bisogno di assistenza legale?</h2>
+      <p class="mb-4">Telefona al n. <strong>010 541259</strong> oppure scrivici.</p>
+      <ContactForm variant="card" />
+    </div>
 </div>
 <div>
   <div class="py-8">
@@ -41,7 +25,7 @@
           />
           <img 
             v-else 
-            src="placeholder.webp" 
+            src="/genova.webp" 
             style="width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 9;" 
             class="rounded-xl bg-gray-50" 
             alt="Article Image" 
@@ -112,6 +96,7 @@
 <script setup>
 
 import AppLayout from '@/Layouts/AppLayout.vue';
+import ContactForm from '@/Components/ContactForm.vue';
 import { ref } from 'vue';
 
 const currentArticleUrl = ref(window.location.href);
