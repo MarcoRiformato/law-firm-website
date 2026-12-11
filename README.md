@@ -47,7 +47,6 @@ MAIL_MAILER=smtp                          # SMTP reale (MAIL_HOST, MAIL_PORT, MA
 MAIL_FROM_ADDRESS=...                     # indirizzo del dominio dello studio
 CONTACT_FORM_RECIPIENT=segreteria@avvocatoinglese.it   # chi riceve il modulo contatti
 GOOGLE_ANALYTICS_ID=G-ZW8M6965HR          # vuoto per disattivare
-HOTJAR_ID=4972095                         # vuoto per disattivare
 ```
 
 Il certificato HTTPS si gestisce da Forge (*Site → SSL → Let's Encrypt*).
@@ -55,8 +54,8 @@ Il certificato HTTPS si gestisce da Forge (*Site → SSL → Let's Encrypt*).
 ## Note
 
 - **Mappa**: OpenStreetMap, gratuita e senza chiave (`resources/js/Components/OfficeMap.vue`).
-- **Cookie**: banner proprio (`resources/js/Components/CookieBanner.vue`). Google Analytics e
-  Hotjar vengono caricati solo dopo il consenso.
+- **Cookie**: banner proprio (`resources/js/Components/CookieBanner.vue`). Google Analytics viene
+  caricato solo dopo il consenso (Hotjar è stato rimosso a dicembre 2026).
 - **Privacy / Cookie policy**: `resources/js/Pages/Legal/`. Se si aggiunge un servizio di terze
   parti (es. Calendly, YouTube, reCAPTCHA) vanno aggiornate entrambe le pagine.
 - **Modulo contatti**: `POST /send-email` (`EmailController`), massimo 5 invii ogni 10 minuti per IP,

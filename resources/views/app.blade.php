@@ -6,14 +6,13 @@
         <title inertia>{{ config('app.name', 'Studio Legale Avv. Giuseppe Inglese') }}</title>
 
         {{--
-            Statistics tools (Google Analytics 4, Hotjar) are loaded ONLY after the
+            Google Analytics 4 is loaded ONLY after the
             visitor accepts statistics cookies in the consent banner
             (resources/js/Components/CookieBanner.vue). Nothing is loaded by default.
         --}}
         <script>
             window.siteConsentConfig = {
                 gaId: @json(config('services.google_analytics.id')),
-                hotjarId: @json(config('services.hotjar.id')),
             };
         </script>
 

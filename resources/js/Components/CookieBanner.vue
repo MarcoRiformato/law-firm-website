@@ -5,7 +5,7 @@ import { ref, onMounted } from 'vue';
  * Self-hosted cookie consent banner.
  *
  * - Technical cookies (session, CSRF) need no consent.
- * - Statistics tools (Google Analytics 4, Hotjar) are injected ONLY after the
+ * - Google Analytics 4 is injected ONLY after the
  *   visitor clicks "Accetta". Rejecting (or closing with the X) loads nothing.
  * - The choice is stored in localStorage for 6 months, then asked again
  *   (Garante Privacy, "Linee guida cookie e altri strumenti di tracciamento", 10/06/2021).
@@ -55,26 +55,15 @@ function loadStatistics() {
         window.gtag('js', new Date());
         window.gtag('config', cfg.gaId);
     }
-
-    if (cfg.hotjarId) {
-        (function (h, o, t, j, a, r) {
-            h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
-            h._hjSettings = { hjid: Number(cfg.hotjarId), hjsv: 6 };
-            a = o.getElementsByTagName('head')[0];
-            r = o.createElement('script'); r.async = 1;
-            r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
-            a.appendChild(r);
-        })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
-    }
 }
 
-function deleteStatisticsCookies() {
+function deleteStatisticsCookies(pattern = /^(_ga|_gid|_gat|_hj)/) {
     const domain = window.location.hostname;
     const parts = domain.split('.');
     const baseDomain = parts.length > 1 ? '.' + parts.slice(-2).join('.') : domain;
     document.cookie.split(';').forEach((c) => {
         const name = c.split('=')[0].trim();
-        if (/^(_ga|_gid|_gat|_hj)/.test(name)) {
+        if (pattern.test(name)) {
             [domain, baseDomain, ''].forEach((d) => {
                 document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? '; domain=' + d : ''}`;
             });
@@ -100,6 +89,8 @@ function reject() {
 }
 
 onMounted(() => {
+    // Hotjar is no longer used: remove cookies left by earlier visits.
+    deleteStatisticsCookies(/^_hj/);
     window.openCookiePreferences = () => { visible.value = true; };
     const consent = readConsent();
     if (!consent) {
@@ -127,7 +118,7 @@ onMounted(() => {
             >✕</button>
             <p class="mb-3">
                 Questo sito utilizza cookie tecnici necessari al funzionamento e, solo con il tuo consenso,
-                cookie statistici di terze parti (Google Analytics, Hotjar) per capire come viene usato il sito.
+                cookie statistici di terze parti (Google Analytics) per capire come viene usato il sito.
                 Puoi accettare o rifiutare; chiudendo il banner con la X rifiuti i cookie non tecnici.
                 Puoi cambiare idea in qualsiasi momento dal link "Preferenze cookie" in fondo alla pagina.
                 Maggiori informazioni nella <a :href="route('cookies')" class="underline">Cookie Policy</a>.

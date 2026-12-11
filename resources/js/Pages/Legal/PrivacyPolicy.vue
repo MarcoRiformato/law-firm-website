@@ -2,7 +2,7 @@
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Link } from '@inertiajs/vue3';
 
-const lastUpdate = '9 dicembre 2026';
+const lastUpdate = '11 dicembre 2026';
 </script>
 
 <template>
@@ -65,8 +65,8 @@ const lastUpdate = '9 dicembre 2026';
 
                 <h3>c) Cookie e strumenti statistici</h3>
                 <p>
-                    Il sito utilizza cookie tecnici e, solo previo consenso, strumenti statistici di terze parti
-                    (Google Analytics 4 e Hotjar). <strong>Base giuridica:</strong> consenso (art. 6.1.a GDPR e art. 122
+                    Il sito utilizza cookie tecnici e, solo previo consenso, uno strumento statistico di terze parti
+                    (Google Analytics 4). <strong>Base giuridica:</strong> consenso (art. 6.1.a GDPR e art. 122
                     Codice Privacy), revocabile in ogni momento tramite il link "Preferenze cookie" in fondo a ogni pagina.
                     Per i dettagli consulta la <Link :href="route('cookies')">Cookie Policy</Link>.
                 </p>
@@ -86,17 +86,20 @@ const lastUpdate = '9 dicembre 2026';
                 <p>
                     I dati sono trattati con strumenti elettronici, con misure di sicurezza adeguate, dal Titolare e dal
                     personale dello studio autorizzato e tenuto al segreto professionale. Possono essere trattati, in qualità
-                    di Responsabili del trattamento ai sensi dell'art. 28 GDPR, dai fornitori che ospitano il sito e
-                    gestiscono la posta elettronica dello studio e, per i soli dati statistici raccolti con il consenso, da
-                    Google Ireland Ltd. e Hotjar Ltd. I dati non sono diffusi né ceduti a terzi per finalità di marketing.
+                    di Responsabili del trattamento ai sensi dell'art. 28 GDPR, dal fornitore che ospita il sito
+                    (<strong>DigitalOcean, LLC</strong>, Stati Uniti), dal fornitore che gestisce la posta elettronica dello
+                    studio e, per i soli dati statistici raccolti con il consenso, da Google Ireland Ltd. I dati non sono
+                    diffusi né ceduti a terzi per finalità di marketing.
                 </p>
 
                 <h2>5. Trasferimenti extra UE</h2>
                 <p>
-                    I servizi di Google possono comportare il trasferimento di dati verso gli Stati Uniti: Google LLC aderisce
-                    all'EU-U.S. Data Privacy Framework, oggetto della decisione di adeguatezza della Commissione europea del
-                    10 luglio 2023. Gli altri dati sono trattati all'interno dello Spazio Economico Europeo o in Paesi
-                    con decisione di adeguatezza.
+                    Il sito è ospitato su server di DigitalOcean, LLC e i servizi statistici di Google possono comportare il
+                    trasferimento di dati verso gli Stati Uniti. DigitalOcean, LLC e Google LLC aderiscono all'EU-U.S. Data
+                    Privacy Framework, oggetto della decisione di adeguatezza della Commissione europea del 10 luglio 2023
+                    (art. 45 GDPR); il rapporto con DigitalOcean è inoltre regolato da un accordo sul trattamento dei dati
+                    (Data Processing Agreement). Gli altri dati sono trattati all'interno dello Spazio Economico Europeo o
+                    in Paesi con decisione di adeguatezza.
                 </p>
 
                 <h2>6. Diritti dell'interessato</h2>

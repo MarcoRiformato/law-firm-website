@@ -36,8 +36,5 @@ return [
         'id' => env('GOOGLE_ANALYTICS_ID', 'G-ZW8M6965HR'),
     ],
 
-    'hotjar' => [
-        'id' => env('HOTJAR_ID', '4972095'),
-    ],
 
 ];

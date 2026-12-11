@@ -6,7 +6,7 @@ const props = defineProps({
     sessionCookie: { type: String, default: 'laravel_session' },
 });
 
-const lastUpdate = '9 dicembre 2026';
+const lastUpdate = '11 dicembre 2026';
 
 const openPreferences = () => window.openCookiePreferences && window.openCookiePreferences();
 
@@ -18,7 +18,6 @@ const technical = [
 
 const statistics = [
     { name: '_ga, _ga_*', provider: 'Google Ireland Ltd. – Google Analytics 4', purpose: 'Statistiche aggregate sulle visite (pagine viste, durata, provenienza)', duration: 'fino a 2 anni', link: 'https://policies.google.com/privacy?hl=it' },
-    { name: '_hjSessionUser_*, _hjSession_*', provider: 'Hotjar Ltd. (Malta)', purpose: 'Analisi dell\'utilizzo delle pagine (mappe di calore, interazioni)', duration: 'da 30 minuti a 1 anno', link: 'https://www.hotjar.com/legal/policies/privacy/' },
 ];
 </script>
 
