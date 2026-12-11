@@ -25,6 +25,7 @@ use App\Http\Controllers\EmailController;
 Route::get('/', [HomeController::class, 'dashboard'])->name('/');
 
 Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
 Route::get('articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 // La sezione "casi studio" non è pubblicata (manca la pagina elenco): si rimanda alla home.
 Route::redirect('cases', '/', 302)->name('cases.index');

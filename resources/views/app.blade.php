@@ -3,7 +3,25 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title inertia>{{ config('app.name', 'Studio Legale Avv. Giuseppe Inglese') }}</title>
+        @php($meta = $page['props']['metaDefaults'] ?? [])
+        {{--
+            Server-rendered defaults for clients that do not run JavaScript
+            (link previews on WhatsApp/Facebook/LinkedIn, some crawlers).
+            Tags marked "inertia" are replaced by each page's <Head> in the browser.
+        --}}
+        <title inertia>{{ $meta['title'] ?? 'Studio Legale Avv. Giuseppe Inglese' }}</title>
+        <meta name="description" content="{{ $meta['description'] ?? '' }}" inertia>
+        <link rel="canonical" href="{{ url()->current() }}">
+        <meta property="og:site_name" content="Studio Legale Avv. Giuseppe Inglese">
+        <meta property="og:locale" content="it_IT">
+        <meta property="og:type" content="website" inertia>
+        <meta property="og:title" content="{{ $meta['title'] ?? 'Studio Legale Avv. Giuseppe Inglese' }}" inertia>
+        <meta property="og:description" content="{{ $meta['description'] ?? '' }}" inertia>
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('genova.webp') }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="{{ asset('favicon.ico') }}">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
         {{--
             Google Analytics 4 is loaded ONLY after the
